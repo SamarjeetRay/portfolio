@@ -6,6 +6,22 @@
   const progress = document.querySelector('.progress');
   let dispose;
 
+  // The existing still image covers the first paint. Only interactive visits need WebGL.
+  let catScripts;
+  function loadCat() {
+    if (!catScripts) {
+      catScripts = Promise.all(['assets/three.min.js', 'cat.js'].map(src => new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.async = false; // cat.js depends on the preceding library.
+        script.onload = resolve;
+        script.onerror = reject;
+        script.src = src;
+        document.head.append(script);
+      })));
+    }
+    return catScripts;
+  }
+
   function start() {
     const controller = new AbortController();
     const options = {signal:controller.signal,passive:true};
@@ -23,7 +39,7 @@
         animation.onfinish=animation.oncancel=()=>animations.delete(node);
       }
     });
-    document.querySelectorAll('.intro > *, .index, .stage, .story > *, .skills > *, .contact > *')
+    document.querySelectorAll('.index, .stage, .story > *, .skills > *, .contact > *')
       .forEach(node=>observer.observe(node));
     document.addEventListener('focusin',e=>{
       animations.forEach((animation,node)=>{if(node.contains(e.target))animation.cancel()});
@@ -125,6 +141,7 @@
       requestPaint();
     }
     function follow(event){
+      enableCat();
       const r=host.getBoundingClientRect();
       const clamp=v=>Math.min(1,Math.max(-1,v));
       goalX=clamp((event.clientX-r.left-r.width*.46)/(r.width*.46));
@@ -165,12 +182,24 @@
     },options);
     hero.addEventListener('pointercancel',rest,options);
     window.addEventListener('blur',rest,options);
-    window.addEventListener('scroll',requestPaint,options);
+    window.addEventListener('scroll',()=>{
+      if (scrollY > 0 && host.getBoundingClientRect().bottom > 0) enableCat();
+      requestPaint();
+    },options);
     window.addEventListener('resize',requestPaint,options);
     document.addEventListener('visibilitychange',requestPaint,options);
     const resize=new ResizeObserver(requestPaint);
     resize.observe(document.body);
+    let requested = false;
+    function enableCat(){
+      if (requested) return;
+      requested = true;
+      loadCat().then(init, () => {
+        if (!controller.signal.aborted) atlas.src='assets/poses.webp';
+      });
+    }
     function init(){
+      if(controller.signal.aborted) return;
       try { scene=createCat(canvas); }
       catch(error) { console.warn('Using the rendered cat poses.',error); scene=null; }
       if (!scene) atlas.src='assets/poses.webp';
@@ -184,7 +213,7 @@
       atlas.src='assets/poses.webp';
     },{signal:controller.signal});
     canvas.addEventListener('webglcontextrestored',init,options);
-    init();
+    requestPaint();
     return ()=>{
       controller.abort();
       clearTimeout(touchEnd);

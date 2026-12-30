@@ -1,6 +1,6 @@
 // This cache belongs only to the portfolio. Bump its version when deploying changed assets.
 const prefix='sr-portfolio-';
-const version=prefix+'296f6924a93f9d';
+const version=prefix+'2026-12-30-tours';
 const files=[
   "app.js",
   "assets/Samarjeet_Ray_Resume.pdf",
@@ -12,7 +12,7 @@ const files=[
   "assets/cat-180.png",
   "assets/cat-32.png",
   "assets/cat-48.png",
-  "assets/cat.png",
+  "assets/cat.webp",
   "assets/desk.png",
   "assets/fish-active.svg",
   "assets/fish.svg",
@@ -48,6 +48,15 @@ const files=[
   "assets/skills/vite.svg",
   "assets/splitkaro.png",
   "assets/three.min.js",
+  "assets/walkthroughs/ticket-details.png",
+  "assets/walkthroughs/tickets-list.png",
+  "assets/walkthroughs/rank-edited.jpg",
+  "assets/walkthroughs/rank-compare.jpg",
+  "assets/walkthroughs/split-group.jpg",
+  "assets/walkthroughs/split-expenses.jpg",
+  "assets/walkthroughs/split-payment.jpg",
+  "assets/walkthroughs/news-tech.jpg",
+  "assets/walkthroughs/news-tech2.jpg",
   "cat.js",
   "favicon.png",
   "index.html",
@@ -61,7 +70,7 @@ const absolute=file=>new URL(file,self.registration.scope).href;
 const urls=new Set(files.map(absolute));
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(version).then(cache=>cache.addAll(
-    files.map(file=>new Request(absolute(file),{cache:'reload'}))
+    files.map(file=>new Request(absolute(file),{cache:'no-cache',priority:'low'}))
   )));
 });
 self.addEventListener('activate',event=>{

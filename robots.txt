@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://samarjeetray.vercel.app/sitemap.xml
+Sitemap: https://samarjeet.vercel.app/sitemap.xml

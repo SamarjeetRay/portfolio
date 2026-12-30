@@ -13,7 +13,7 @@ function updateForm() {
   const call = fields.kind.value === 'call';
   document.querySelector('#time').hidden = !call;
   document.querySelector('#company').hidden = call;
-  document.querySelector('#prompt').textContent = call ? 'Purpose of call (optional)' : 'Message';
+  document.querySelector('#prompt').textContent = call ? 'What would you like to discuss? (optional)' : 'Tell me about the role or project';
   fields.message.required = !call;
   fields.message.setCustomValidity('');
 }
@@ -27,20 +27,22 @@ form.addEventListener('submit', event => {
   const call = fields.kind.value === 'call';
   const message = fields.message.value.trim();
   if (!call && !message) {
-    fields.message.setCustomValidity('Please enter a message.');
+    fields.message.setCustomValidity('Add a few details about your role or project.');
     fields.message.reportValidity();
     return;
   }
   const name = fields.person.value.trim();
   const company = fields.company.value.trim();
+  const time = fields.time.value.trim();
   const from = name + (!call && company ? ' (' + company + ')' : '');
   const body = call
-    ? ['Hi Samarjeet,', 'I would like to schedule a call.', message, 'Preferred time: ' + (fields.time.value.trim() || 'Flexible')].filter(Boolean).join('\n')
+    ? ['Hi Samarjeet,', 'Could we arrange a call?', message,
+       time ? 'I’m available ' + time + '.' : 'I’m flexible on timing.'].filter(Boolean).join('\n')
     : message;
   const draft = new URL('https://mail.google.com/mail/');
   draft.search = new URLSearchParams({
     view: 'cm', to: 'samarjeetkumarray01@gmail.com',
-    su: (call ? 'Call request from ' : 'Portfolio enquiry from ') + from,
+    su: (call ? 'Call request from ' : 'Portfolio message from ') + from,
     body: body + '\n\n' + from + '\n' + fields.email.value.trim()
   });
   window.open(draft.href, '_blank', 'noopener,noreferrer');
@@ -48,16 +50,24 @@ form.addEventListener('submit', event => {
 
 form.hidden = false;
 
-const copy = document.querySelector('#copy');
-copy.addEventListener('click', async () => {
-  const url = document.querySelector('link[rel=canonical]').href;
-  try {
-    await navigator.clipboard.writeText(url);
-    copy.textContent = 'Link copied';
-  } catch {
-    window.prompt('Copy this portfolio link', url);
-  }
-});
+const portfolioUrl = document.querySelector('link[rel=canonical]').href;
+function enableCopy(button, url) {
+  const label = button.querySelector('span') || button;
+  const original = label.textContent;
+  let reset;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      label.textContent = 'Copied!';
+      clearTimeout(reset);
+      reset = setTimeout(() => label.textContent = original, 2000);
+    } catch {
+      window.prompt('Copy this link', url);
+    }
+  });
+}
+enableCopy(document.querySelector('#copy'), portfolioUrl);
 
 const locationClock = document.querySelector('#local');
 const indiaTime = new Intl.DateTimeFormat('en-IN', {
@@ -87,8 +97,9 @@ const tabs = panels.map((panel, i) => {
   const description = document.createElement('small');
   description.textContent = panel.dataset.task;
   label.append(title,description);
-  tab.append(label, document.querySelector('.intro .cta svg').cloneNode(true));
-  tab.addEventListener('click', () => activate(i));
+  tab.append(label, document.querySelector('.intro .browse svg').cloneNode(true));
+  enableCopy(panel.querySelector('.copy-project'), portfolioUrl + '#' + panel.id);
+  tab.addEventListener('click', () => chooseProject(i));
   tab.addEventListener('keydown', event => {
     const count = panels.length;
     const targets = {
@@ -98,7 +109,7 @@ const tabs = panels.map((panel, i) => {
     if (!Object.hasOwn(targets,event.key)) return;
     event.preventDefault();
     const next = targets[event.key];
-    activate(next);
+    chooseProject(next);
     tabs[next].focus();
   });
   choices.append(tab);
@@ -120,5 +131,64 @@ function orientation() {
 }
 vertical.addEventListener('change',orientation);
 orientation();
-activate(0);
+// Push a URL without jumping down to the screenshot when a tab is clicked.
+function chooseProject(index) {
+  const hash = '#' + panels[index].id;
+  if (location.hash !== hash) history.pushState(null, '', hash);
+  activate(index);
+}
+function readProjectLink() {
+  const index = panels.findIndex(panel => '#' + panel.id === location.hash);
+  activate(index < 0 ? 0 : index);
+  if (index >= 0) document.querySelector('#projects').scrollIntoView();
+}
 choices.hidden = false;
+readProjectLink();
+window.addEventListener('hashchange', readProjectLink);
+
+// The same ordered list is readable under each case study without JavaScript.
+const tour = document.querySelector('#walkthrough');
+const previous = tour.querySelector('.previous');
+const next = tour.querySelector('.next');
+const picture = tour.querySelector('.tour-image');
+let steps;
+let currentStep;
+
+function showStep(index) {
+  currentStep = index;
+  const step = steps[index];
+  const link = step.querySelector('a');
+  picture.href = link.href;
+  picture.querySelector('img').src = link.href;
+  tour.querySelector('.tour-text h3').textContent = link.textContent;
+  tour.querySelector('.tour-text p').textContent = step.querySelector('span').textContent;
+  tour.querySelector('.position').textContent = (index + 1) + ' of ' + steps.length;
+  previous.disabled = index === 0;
+  next.textContent = index === steps.length - 1 ? 'Done' : 'Next';
+}
+
+if (typeof tour.showModal === 'function') {
+  panels.forEach(panel => {
+    const button = panel.querySelector('.start-tour');
+    const list = panel.querySelector('.steps');
+    list.hidden = true;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      steps = list.children;
+      tour.querySelector('h2').textContent = panel.querySelector('h3').textContent;
+      showStep(0);
+      tour.showModal();
+    });
+  });
+  tour.querySelector('.tour-close').addEventListener('click', () => tour.close());
+  previous.addEventListener('click', () => showStep(currentStep - 1));
+  next.addEventListener('click', () => {
+    if (currentStep === steps.length - 1) tour.close();
+    else showStep(currentStep + 1);
+  });
+  tour.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' && currentStep > 0) showStep(currentStep - 1);
+    if (event.key === 'ArrowRight' && currentStep < steps.length - 1) showStep(currentStep + 1);
+  });
+  window.addEventListener('hashchange', () => tour.close());
+}
