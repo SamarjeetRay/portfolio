@@ -1,0 +1,42 @@
+{
+  "id": "./",
+  "name": "Samarjeet Kumar Ray | Full-Stack Developer",
+  "short_name": "Samarjeet Ray",
+  "description": "Explore Samarjeet's projects, skills and résumé.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F3EE",
+  "theme_color": "#F6F3EE",
+  "icons": [
+    {
+      "src": "assets/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-768.png",
+      "sizes": "768x768",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Projects",
+      "url": "./#projects"
+    },
+    {
+      "name": "Contact",
+      "url": "./#contact"
+    }
+  ]
+}

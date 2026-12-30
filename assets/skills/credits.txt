@@ -1,0 +1,27 @@
+Java: https://github.com/devicons/devicon (MIT)
+Inngest: https://www.inngest.com/favicon-june-2025-light.svg
+Other icons: https://simpleicons.org (CC0)
+All trademarks belong to their respective owners.
+
+Python — https://www.python.org/community/logos/
+JavaScript — https://github.com/voodootikigod/logo.js/blob/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/js.svg
+C++ — https://github.com/isocpp/logos/tree/64ef037049f87ac74875dbe72695e59118b52186
+React — https://github.com/facebook/create-react-app/blob/282c03f9525fdf8061ffa1ec50dce89296d916bd/test/fixtures/relative-paths/src/logo.svg
+HTML5 — https://www.w3.org/html/logo/
+CSS — https://github.com/CSS-Next/logo.css/blob/bacc20878227204b283c68a6b935f8279e06b0cd/css.svg
+Vite — https://github.com/voidzero-dev/community-design-resources/blob/55902097229cf01cf2a4ceb376f992f5cf306756/brand-assets/vite/vite-icon-color-bracketless.svg
+FastAPI — https://github.com/tiangolo/fastapi/blob/ffb4f77a11f83132b521ba0aac6c95792c19e797/docs/en/docs/img/icon-white.svg
+Pydantic — https://github.com/pydantic/pydantic/blob/94c748001a32992a587694b999fb1f3d2f1fc1fe/docs/logo-white.svg
+Node.js — https://nodejs.org/en/about/branding
+Express — https://github.com/openjs-foundation/artwork/blob/3816245ebbf4707bdafde748350ac8476b6b5b62/projects/express/express-icon-black.svg
+PostgreSQL — https://wiki.postgresql.org/wiki/Logo
+MySQL — https://www.mysql.com/about/legal/logos.html
+MongoDB — https://www.mongodb.com/pressroom
+SQLAlchemy — https://commons.wikimedia.org/wiki/File:SQLAlchemy.svg
+Google Gemini — https://gemini.google.com
+Render — https://render.com
+Vercel — https://vercel.com/geist/brands
+Docker — https://www.docker.com/company/newsroom/media-resources/
+Git — https://git-scm.com/community/logos
+GitHub — https://github.com/logos
+Postman — https://www.getpostman.com/resources/media-assets/
