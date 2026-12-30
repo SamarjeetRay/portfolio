@@ -1,5 +1,6 @@
 const theme = document.querySelector('#theme');
 const root = document.documentElement;
+theme.hidden = false;
 theme.setAttribute('aria-pressed', root.classList.contains('dark'));
 theme.addEventListener('click', () => {
   const dark = root.classList.toggle('dark');
@@ -63,11 +64,13 @@ function enableCopy(button, url) {
       clearTimeout(reset);
       reset = setTimeout(() => label.textContent = original, 2000);
     } catch {
-      window.prompt('Copy this link', url);
+      window.prompt(original, url);
     }
   });
 }
 enableCopy(document.querySelector('#copy'), portfolioUrl);
+
+enableCopy(document.querySelector('#copy-email'), document.querySelector('.email').textContent);
 
 const locationClock = document.querySelector('#local');
 const indiaTime = new Intl.DateTimeFormat('en-IN', {
@@ -95,12 +98,13 @@ const tabs = panels.map((panel, i) => {
   const title = document.createElement('strong');
   title.textContent = panel.querySelector('h3').textContent;
   const description = document.createElement('small');
-  description.textContent = panel.dataset.task;
+  description.textContent = panel.dataset.cue;
   label.append(title,description);
-  tab.append(label, document.querySelector('.intro .browse svg').cloneNode(true));
+  tab.append(label, document.querySelector('.intro .cta svg').cloneNode(true));
   enableCopy(panel.querySelector('.copy-project'), portfolioUrl + '#' + panel.id);
   tab.addEventListener('click', () => chooseProject(i));
   tab.addEventListener('keydown', event => {
+    if (!vertical.matches && ['ArrowUp', 'ArrowDown'].includes(event.key)) return;
     const count = panels.length;
     const targets = {
       ArrowLeft:(i+count-1)%count, ArrowUp:(i+count-1)%count,
@@ -126,7 +130,10 @@ function activate(index) {
 choices.setAttribute('role','tablist');
 choices.setAttribute('aria-label','Choose a project');
 const vertical = matchMedia('(min-width: 811px)');
+const repositories = document.querySelector('.repositories');
 function orientation() {
+  const container = document.querySelector(vertical.matches ? '.index' : '.stage');
+  container.append(repositories);
   choices.setAttribute('aria-orientation',vertical.matches ? 'vertical' : 'horizontal');
 }
 vertical.addEventListener('change',orientation);
@@ -139,10 +146,11 @@ function chooseProject(index) {
 }
 function readProjectLink() {
   const index = panels.findIndex(panel => '#' + panel.id === location.hash);
-  activate(index < 0 ? 0 : index);
+  if (index >= 0) activate(index);
   if (index >= 0) document.querySelector('#projects').scrollIntoView();
 }
 choices.hidden = false;
+activate(0);
 readProjectLink();
 window.addEventListener('hashchange', readProjectLink);
 
@@ -159,6 +167,7 @@ function showStep(index) {
   const step = steps[index];
   const link = step.querySelector('a');
   picture.href = link.href;
+  picture.classList.toggle('payment', link.pathname.endsWith('/split-payment.jpg'));
   picture.querySelector('img').src = link.href;
   tour.querySelector('.tour-text h3').textContent = link.textContent;
   tour.querySelector('.tour-text p').textContent = step.querySelector('span').textContent;

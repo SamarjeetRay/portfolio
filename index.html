@@ -230,7 +230,7 @@
     <a class="brand" href="#home" aria-label="SR. Samarjeet Kumar Ray home">SR<span>.</span></a>
     <nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
     <div class="tools">
-      <button id="theme" aria-label="Dark mode" aria-pressed="false">
+      <button id="theme" hidden aria-label="Dark mode" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
           <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
@@ -254,12 +254,13 @@
     <section class="hero wrap grid" aria-label="Introduction">
       <div class="intro">
         <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20"/></svg>Kolkata, India <time id="local"></time></p>
+        <p class="name">Samarjeet Kumar Ray</p>
         <h1>Full-<span>Stack</span><br>Developer</h1>
-        <p class="lead">I’m Samarjeet Kumar Ray. I build web apps with React, FastAPI and Node.js, from a classroom leaderboard to an AI support desk.</p>
+        <p class="lead">I build web apps with React, FastAPI and Node.js. My projects help teachers compare scores and support teams route tickets.</p>
         <a class="availability" href="#contact">Open to full-time roles <svg aria-hidden="true"><use href="#out"/></svg></a>
         <div class="intro-actions">
-          <a class="cta" href="https://rankrush-student.onrender.com/?demo">Try RankRush <svg aria-hidden="true"><use href="#out"/></svg></a>
-          <a class="browse" href="#projects">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="cta" href="#projects">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="browse" href="https://rankrush-student.onrender.com/?demo">Try leaderboard demo <svg aria-hidden="true"><use href="#out"/></svg></a>
         </div>
       </div>
       <div class="sculpture" aria-hidden="true">
@@ -273,26 +274,26 @@
         <div class="index">
           <h2>Selected projects</h2>
           <div id="choices" hidden></div>
-          <a class="inline" href="https://github.com/SamarjeetRay?tab=repositories">More on GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="inline repositories" href="https://github.com/SamarjeetRay?tab=repositories">More on GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
         </div>
         <div class="stage">
-          <article id="work-ai-ticket-desk" data-task="AI triage and support ticket routing">
+          <article id="work-ai-ticket-desk" data-cue="Route tickets · Node.js">
             <h3>AI Ticket Desk</h3>
             <figure>
               <a class="cover" href="assets/walkthroughs/ticket-details.png" title="View original AI Ticket Desk screenshot in full color">
                 <img src="assets/walkthroughs/ticket-details.png" alt="A sample checkout ticket marked high priority and assigned to a backend moderator" loading="lazy">
               </a>
               <figcaption class="preview-caption">
-                <button class="start-tour" type="button" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#slides"/></svg> View walkthrough</button>
+                <button class="start-tour" type="button" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#slides"/></svg> See how a ticket gets assigned</button>
                 <a href="assets/walkthroughs/ticket-details.png" aria-label="View original AI Ticket Desk screenshot">View original <svg aria-hidden="true"><use href="#out"/></svg></a>
               </figcaption>
             </figure>
-            <p>Customers can track a support request the moment they submit it. While they wait for a reply, Gemini reviews the issue and the app finds a moderator with the right skills.</p>
+            <p class="summary">I built AI Ticket Desk so customers can track a ticket immediately. Gemini reviews the issue in the background. The app finds a moderator with matching skills or looks for an admin if nobody matches.</p>
             <div class="project-foot">
               <p>React · Node.js · Express · MongoDB · Gemini · Inngest</p>
               <div class="links">
-                <a href="https://ai-ticket-desk.vercel.app/">Sign in to app <svg aria-hidden="true"><use href="#out"/></svg></a>
                 <a href="https://github.com/SamarjeetRay/ai-ticket-desk" aria-label="View code for AI Ticket Desk on GitHub">View code <svg aria-hidden="true"><use href="#out"/></svg></a>
+                <a href="https://ai-ticket-desk.vercel.app/">Sign in to app <svg aria-hidden="true"><use href="#out"/></svg></a>
                 <button type="button" class="copy-project" hidden><svg aria-hidden="true"><use href="#chain"/></svg> <span aria-live="polite">Copy link</span></button>
               </div>
             </div>
@@ -309,22 +310,22 @@
               </ol>
             </details>
           </article>
-          <article id="work-rankrush" data-task="Course rankings and score comparisons">
+          <article id="work-rankrush" data-cue="Compare scores · FastAPI">
             <h3>RankRush</h3>
             <figure>
               <a class="cover" href="assets/rankrush.png" title="View original RankRush screenshot in full color">
                 <img src="assets/rankrush.png" alt="RankRush leaderboard with the top three students on a podium" loading="lazy">
               </a>
               <figcaption class="preview-caption">
-                <button class="start-tour" type="button" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#slides"/></svg> View walkthrough</button>
+                <button class="start-tour" type="button" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#slides"/></svg> See how rankings change</button>
                 <a href="assets/rankrush.png" aria-label="View original RankRush screenshot">View original <svg aria-hidden="true"><use href="#out"/></svg></a>
               </figcaption>
             </figure>
-            <p>Teachers can compare students’ marks by course and see the rankings change after an edit. Try moving Rahul into first place in the sample class. Reload to reset the scores.</p>
+            <p class="summary">A student in third place should still appear third when a teacher searches for their name. I built RankRush to calculate class rankings before filtering the results.</p>
             <div class="project-foot">
               <p>Python · FastAPI · PostgreSQL · SQLAlchemy · Docker Compose</p>
               <div class="links">
-                <a href="https://rankrush-student.onrender.com/?demo">Try RankRush <svg aria-hidden="true"><use href="#out"/></svg></a>
+                <a href="https://rankrush-student.onrender.com/?demo">Try the sample class <svg aria-hidden="true"><use href="#out"/></svg></a>
                 <a href="https://github.com/SamarjeetRay/RankRush" aria-label="View code for RankRush on GitHub">View code <svg aria-hidden="true"><use href="#out"/></svg></a>
                 <button type="button" class="copy-project" hidden><svg aria-hidden="true"><use href="#chain"/></svg> <span aria-live="polite">Copy link</span></button>
               </div>
@@ -334,7 +335,7 @@
               <p><strong>Challenge</strong> Searching for one student should preserve their rank in the course. Equal marks should also earn the same rank.</p>
               <p><strong>Approach</strong> I rank the whole course first and apply search and sorting to a copy. The live registry saves scores through FastAPI to PostgreSQL. The demo keeps edits in browser memory.</p>
               <p><strong>Result</strong> Scores of 95, 95 and 90 get ranks 1, 1 and 3. Searching for the student with 90 still shows third place.</p>
-              <a class="inline" href="https://github.com/SamarjeetRay/RankRush/blob/013c9ddc59d9606f7d9e74a0c10d117682ba2f31/Frontend/app.js#L309-L411">See the ranking logic <svg aria-hidden="true"><use href="#out"/></svg></a>
+              <a class="inline" href="https://github.com/SamarjeetRay/RankRush/blob/013c9ddc59d9606f7d9e74a0c10d117682ba2f31/Frontend/app.js#L309-L411">View ranking code <svg aria-hidden="true"><use href="#out"/></svg></a>
               <ol class="steps">
                 <li><a href="assets/rankrush.png">Start with the sample class</a> <span>Priya leads with 98 marks. Rahul is second with 95. Select Rahul on the podium or in the table to edit his record.</span></li>
                 <li><a href="assets/walkthroughs/rank-edited.jpg">Update a score</a> <span>Change Rahul’s marks to 100 and save. He takes first place and the class average updates from 79.4 to 79.8.</span></li>
@@ -342,22 +343,22 @@
               </ol>
             </details>
           </article>
-          <article id="work-splitkaro" data-task="Offline expense sharing for groups">
+          <article id="work-splitkaro" data-cue="Split bills offline · React">
             <h3>SplitKaro</h3>
             <figure>
               <a class="cover" href="assets/splitkaro.png" title="View original SplitKaro screenshot in full color">
                 <img src="assets/splitkaro.png" alt="SplitKaro home screen with options to start or reopen a group" loading="lazy">
               </a>
               <figcaption class="preview-caption">
-                <button class="start-tour" type="button" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#slides"/></svg> View walkthrough</button>
+                <button class="start-tour" type="button" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#slides"/></svg> See the payment breakdown</button>
                 <a href="assets/splitkaro.png" aria-label="View original SplitKaro screenshot">View original <svg aria-hidden="true"><use href="#out"/></svg></a>
               </figcaption>
             </figure>
-            <p>A group of friends can record trip expenses offline, see who owes whom and share a payment plan on WhatsApp. The bills stay on their device, and nobody needs an account.</p>
+            <p class="summary">Three friends spent ₹4,200 on a trip. Who still owes money? I built SplitKaro to balance everyone’s share offline. In this example, two payments settle all three bills.</p>
             <div class="project-foot">
               <p>React · React Router · Vite · localStorage · PWA</p>
               <div class="links">
-                <a href="https://splitkro.vercel.app/">Open SplitKaro <svg aria-hidden="true"><use href="#out"/></svg></a>
+                <a href="https://splitkro.vercel.app/">Try SplitKaro <svg aria-hidden="true"><use href="#out"/></svg></a>
                 <a href="https://github.com/SamarjeetRay/SplitKaro" aria-label="View code for SplitKaro on GitHub">View code <svg aria-hidden="true"><use href="#out"/></svg></a>
                 <button type="button" class="copy-project" hidden><svg aria-hidden="true"><use href="#chain"/></svg> <span aria-live="polite">Copy link</span></button>
               </div>
@@ -375,22 +376,22 @@
               </ol>
             </details>
           </article>
-          <article id="work-quicknews" data-task="News by country and topic">
+          <article id="work-quicknews" data-cue="Browse news · React">
             <h3>QuickNews</h3>
             <figure>
               <a class="cover" href="assets/quicknews.jpg" title="View original QuickNews screenshot in full color">
                 <img src="assets/quicknews.jpg" alt="QuickNews showing headlines from India with topic and country filters" loading="lazy">
               </a>
               <figcaption class="preview-caption">
-                <button class="start-tour" type="button" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#slides"/></svg> View walkthrough</button>
+                <button class="start-tour" type="button" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#slides"/></svg> See country and topic filters</button>
                 <a href="assets/quicknews.jpg" aria-label="View original QuickNews screenshot">View original <svg aria-hidden="true"><use href="#out"/></svg></a>
               </figcaption>
             </figure>
-            <p>Readers can follow a topic across publishers, switch countries and open full stories at the source. The walkthrough shows how to browse technology coverage from India.</p>
+            <p class="summary">Readers can browse headlines by country and topic. I reset the feed to page one whenever a filter changes so readers start with the latest results in that category.</p>
             <div class="project-foot">
               <p>React · Vite · Currents API · Vercel</p>
               <div class="links">
-                <a href="https://getquicknews.vercel.app/">Read QuickNews <svg aria-hidden="true"><use href="#out"/></svg></a>
+                <a href="https://getquicknews.vercel.app/">Browse headlines <svg aria-hidden="true"><use href="#out"/></svg></a>
                 <a href="https://github.com/SamarjeetRay/QuickNews" aria-label="View code for QuickNews on GitHub">View code <svg aria-hidden="true"><use href="#out"/></svg></a>
                 <button type="button" class="copy-project" hidden><svg aria-hidden="true"><use href="#chain"/></svg> <span aria-live="polite">Copy link</span></button>
               </div>
@@ -401,6 +402,7 @@
               <p><strong>Approach</strong> I use a Vercel function to pass the selected filters to the Currents API. The React feed resets the page when those filters change.</p>
               <p><strong>Result</strong> Readers start at the first page of each new topic. If a request fails, they can retry it without reloading the site.</p>
               <a class="inline" href="https://github.com/SamarjeetRay/QuickNews/blob/b652caabe072c8b45462d9ffac996f3f227aaf5e/src/Components/NewsBoard.jsx#L7-L93">See the feed logic <svg aria-hidden="true"><use href="#out"/></svg></a>
+              <a class="inline" href="https://github.com/SamarjeetRay/QuickNews/tree/b652caabe072c8b45462d9ffac996f3f227aaf5e/api">View the API route <svg aria-hidden="true"><use href="#out"/></svg></a>
               <ol class="steps">
                 <li><a href="assets/quicknews.jpg">Choose a country</a> <span>The country selector sets the region for the feed. Here, India is selected and the General tab shows headlines from several publishers.</span></li>
                 <li><a href="assets/walkthroughs/news-tech.jpg">Focus on a topic</a> <span>Select Technology to start at the first page of technology stories. Each card includes a short excerpt and a link to the publisher.</span></li>
@@ -418,7 +420,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
         </button>
       </div>
-      <a class="tour-image" href="assets/desk.png" target="_blank" rel="noopener" aria-label="View original screenshot in a new tab"><img alt=""></a>
+      <a class="tour-image" href="assets/desk.png" target="_blank" rel="noopener" aria-label="Open full color screenshot in a new tab"><img alt=""><span>Open full color ↗</span></a>
       <div class="tour-text" aria-live="polite" aria-atomic="true">
         <h3></h3>
         <p></p>
@@ -433,8 +435,8 @@
       <div class="photo"><img src="assets/samarjeet.png" alt="Samarjeet Kumar Ray" width="640" height="640" loading="lazy"></div>
       <div class="bio">
         <h2>About me</h2>
-        <p>I earned my B.Tech in Computer Science and Business Systems at Netaji Subhash Engineering College in Kolkata, where I also led graphic design for the tech club.</p>
-        <p>In my web projects, I work on both the interface and the API. For RankRush, I designed the podium, made sure students with equal scores share a rank and built the FastAPI endpoints that save marks to PostgreSQL.</p>
+        <p>I led graphic design for my college tech club while studying Computer Science and Business Systems in Kolkata.</p>
+        <p>Today I work on both the interface and the API. For RankRush, I designed the podium and built the FastAPI endpoints that save scores to PostgreSQL.</p>
         <details id="timeline">
           <summary>Education</summary>
           <dl>
@@ -500,8 +502,10 @@
       <div class="wrap grid contact">
         <div class="pitch">
           <h2>Work with me</h2>
-          <p>I’m looking for a full-time role building web apps and APIs. Send me the job description or tell me about your team. For freelance work, share what you’re building and your timeline.</p>
-          <a class="email" href="mailto:samarjeetkumarray01@gmail.com">samarjeetkumarray01@gmail.com</a>
+          <p>I’m looking for a full-time developer role. Tell me about your team and what you’re building. For freelance projects, include your timeline.</p>
+          <div class="email-actions"><a class="email" href="mailto:samarjeetkumarray01@gmail.com">samarjeetkumarray01@gmail.com</a>
+            <button type="button" id="copy-email" aria-live="polite" hidden>Copy email</button>
+          </div>
           <div class="links">
             <a href="https://linkedin.com/in/samarjeetray">LinkedIn <svg aria-hidden="true"><use href="#out"/></svg></a>
             <a href="https://github.com/SamarjeetRay">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
@@ -509,6 +513,8 @@
           </div>
         </div>
         <form class="detail" id="enquiry" hidden>
+        <h3>Draft in Gmail</h3>
+        <p class="handoff">This form opens a draft in Gmail. You can edit it before sending. A call request starts a conversation about timing.</p>
         <fieldset>
           <legend>How would you like to connect?</legend>
           <label><input type="radio" name="kind" value="message" checked> Write an email</label>
@@ -521,15 +527,15 @@
         <label id="company">Company (optional)<input name="company" autocomplete="organization" maxlength="120"></label>
         <label id="time" hidden>Best time to call, including time zone<input name="time" maxlength="100" placeholder="Tuesday at 3 pm IST"></label>
         <label><span id="prompt">Tell me about the role or project</span><textarea name="message" required rows="4" maxlength="1500"></textarea></label>
-        <button class="cta" type="submit">Open draft in Gmail <svg aria-hidden="true"><use href="#out"/></svg></button>
-        <p class="note" role="status">You can edit the draft before you send it.</p>
+        <button class="cta" type="submit">Draft in Gmail <svg aria-hidden="true"><use href="#out"/></svg></button>
       </form>
       </div>
     </section>
   </main>
   <footer class="wrap">
     <p>© 2026 Samarjeet Kumar Ray</p>
-    <button id="copy" aria-live="polite">Copy link</button>
+    <button id="yarn-toggle" hidden>Pause yarn</button>
+    <button id="copy" hidden aria-live="polite">Copy link</button>
     <a href="https://wa.me/?text=https%3A%2F%2Fsamarjeet.vercel.app%2F">Share on WhatsApp</a>
     <a href="#home">Back to top <svg aria-hidden="true"><use href="#down"/></svg></a>
   </footer>

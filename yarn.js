@@ -91,7 +91,15 @@
     }
     frame=requestAnimationFrame(tick);
   }
+  const toggle = document.querySelector('#yarn-toggle');
+  let paused = false;
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    toggle.textContent = paused ? 'Resume yarn' : 'Pause yarn';
+    refresh();
+  });
   function refresh(){
+    toggle.hidden = reduced.matches;
     cancelAnimationFrame(frame);
     if(document.hidden) return;
     const ratio=Math.min(devicePixelRatio,2);
@@ -103,7 +111,7 @@
     ctx.setTransform(ratio,0,0,ratio,0,0);
     draw();
     last=performance.now();
-    if(!reduced.matches) frame=requestAnimationFrame(tick);
+    if(!reduced.matches && !paused) frame=requestAnimationFrame(tick);
   }
   window.addEventListener('resize',refresh);
   document.addEventListener('visibilitychange',refresh);

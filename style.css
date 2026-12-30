@@ -4,8 +4,8 @@
 :root{
   --ivory:#F6F3EE; --paper:#FFFFFF; --ink:#1A1816; --muted:#7A756E; --border:#E5E0D8;
   --coral:#E8572A; --teal:#1D7874;
-  --display:clamp(3.4rem,9.05vw,8.55rem);
-  --heading:clamp(2.25rem,4.05vw,3.8rem);
+  --display:clamp(3.4rem,9.05vw,8rem);
+  --heading:clamp(1.875rem,4.05vw,3rem);
   --body:clamp(1rem,.875rem + .22vw,1.125rem);
   --space:clamp(3.75rem,6.2vw,6rem);
   --gap:clamp(1rem,2vw,2rem);
@@ -32,14 +32,14 @@ svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;st
 .skip:focus{top:1rem}
 .wrap{width:min(87%,1320px);margin-inline:auto}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
-header,.brand,nav,.tools,.resume,#theme,.location,.cta,.links,.links a,.inline,footer,footer a,.project-foot{display:flex;align-items:center}
-header{height:clamp(76px,6.6vw,102px);justify-content:space-between;position:relative}
+header,.brand,nav,.tools,.resume,#theme:not([hidden]),.location,.cta,.links,.links a,.inline,footer,footer a,.project-foot{display:flex;align-items:center}
+header{flex-wrap:wrap;min-height:clamp(76px,6.6vw,102px);justify-content:space-between;position:relative}
 .brand{font:800 2.25em/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.065em}
 .brand span{color:var(--coral);margin-left:.035em}
-nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(1.5rem,3.15vw,3.5rem)}
+nav{flex-wrap:wrap;gap:clamp(1.5rem,3.15vw,3.5rem)}
 nav a,.tools,footer{font-size:clamp(.875rem,.8rem + .18vw,1rem);font-weight:560}
 nav a,footer a,footer button{line-height:44px}
-.tools{gap:1em}
+.tools{gap:1em;flex-wrap:wrap}
 #theme{width:44px;height:44px;justify-content:center;border-radius:50%}
 #theme svg{width:21px;height:21px}
 #install:not([hidden]){display:flex;align-items:center;min-height:44px;gap:.45em;margin-right:.65em}
@@ -64,10 +64,10 @@ nav a,footer a,footer button{line-height:44px}
 time{font-variant-numeric:tabular-nums;letter-spacing:.055em}
 time:not(:empty)::before{content:"/";margin-inline:.2em .85em;color:var(--muted)}
 h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.03;font-weight:710;letter-spacing:-.048em}
-h1{font-size:var(--display);font-weight:760;letter-spacing:-.048em;margin:.23em 0 .24em -.045em;line-height:.96;white-space:nowrap}
+h1{font-size:var(--display);font-weight:740;letter-spacing:-.048em;margin:.23em 0 .24em -.045em;line-height:.96;white-space:normal}
 h1 span{color:var(--coral);font-weight:730}
 h2{font-size:var(--heading)}
-.lead{text-wrap:balance;max-width:27em;font-size:clamp(1.0625rem,.76rem + .48vw,1.23rem);letter-spacing:-.016em;line-height:1.57;color:var(--secondary)}
+.lead{text-wrap:balance;max-width:55ch;font-size:clamp(1rem,.85rem + .32vw,1.125rem);letter-spacing:normal;line-height:1.57;color:var(--secondary)}
 .cta{width:fit-content;gap:1.7rem;margin-top:2rem;background:var(--ink);color:var(--ivory);font-size:.915em;font-weight:600;padding:.98em 1.4em;border-radius:6px}
 .cta svg{color:var(--coral);stroke-width:2.3}
 .sculpture{position:absolute;right:-1%;width:44%;aspect-ratio:1;isolation:isolate;pointer-events:none}
@@ -151,7 +151,7 @@ body:has(#walkthrough[open]){overflow:hidden}
 .tour-controls .next{background:#F6F3EE;color:#1A1816}
 .tour-controls button:disabled{opacity:.5;cursor:default}
 @media(max-width:370px){
-  .preview-caption{padding-inline:.5em;font-size:.76rem}
+  .preview-caption{padding-inline:.5em;font-size:.875rem}
   .project-foot .links{gap:0 .85em}
   .tour-controls button{min-width:4.8em}
 }
@@ -187,7 +187,7 @@ input::placeholder{color:var(--secondary);opacity:1}
 textarea{resize:vertical}
 form .cta{background:var(--coral);color:#1A1816;margin-top:1.2rem}
 form .cta svg{color:inherit}
-.note{margin-top:.75em;font-size:.9em;color:var(--secondary)}
+
 footer{padding-block:1.5em;gap:1.4em;flex-wrap:wrap}
 footer p{margin-right:auto}
 footer svg{transform:rotate(180deg);margin-left:.5em}
@@ -213,12 +213,12 @@ footer svg{transform:rotate(180deg);margin-left:.5em}
   .contact,.story,.showcase{row-gap:2.2em}
   .index,.stage,.pitch,form,.bio{grid-column:1/-1}
   .index h2{margin:0}
-  .index{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.6em .5em}
+  .index{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:1.6em .5em}
   .inline{margin:0}
-  #choices{grid-area:2/1/3/-1;display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:1em}
-  #choices button{width:auto;padding:.85em 0;border:0}
+  #choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1em;width:100%}
+  #choices button{align-items:start;padding:.85em 0;border:0;border-top:1px solid #7A756E80}
   #choices strong{font-size:1.16em;letter-spacing:-.03em}
-  #choices small,#choices svg{display:none}
+  #choices svg{display:none}
   #choices [aria-selected="true"]{box-shadow:inset 0 -3px var(--coral)}
   .photo{grid-column:span 5}
   .bio{grid-column:6/-1}
@@ -237,16 +237,16 @@ footer svg{transform:rotate(180deg);margin-left:.5em}
   .tools{gap:0}
   .hero{padding:2.6rem 0 .5rem;gap:.5rem}
   .intro,.photo,.bio{grid-column:1/-1}
-  h1{font-size:clamp(2.75rem,16.3vw,5.625rem);line-height:.98}
+  h1{font-size:clamp(3rem,16.3vw,4rem);line-height:.98}
   .lead{max-width:28em}
   .cta{margin-top:1.4rem}
   .sculpture{position:relative;width:min(86%,355px);justify-self:center;right:auto;grid-column:1/-1}
   .index{display:flex;flex-direction:column;align-items:start;gap:1em}
-  .index .inline{order:3}
-  #choices{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:0 1em}
+
+
   #choices button{padding:.75em 0}
-  #choices strong{font-size:1.085em}
-  #choices button{align-items:start;min-height:48px}
+  #choices strong{font-size:1.125em}
+
   .showcase{row-gap:1em}
   .photo{max-width:360px}
   .pair{grid-template-columns:1fr;gap:0}
@@ -377,3 +377,45 @@ form .cta:disabled { opacity:.65; cursor:not-allowed; }
 @media(max-width:640px){.intro-actions{margin-top:.75rem;gap:.22rem 1rem}}
 @media(max-width:370px){.intro-actions .cta{padding-inline:1em;gap:.75rem}}
 
+
+
+/* Keep names, actions and project context readable at larger text sizes. */
+body{overflow-wrap:anywhere}
+.grid>*,fieldset,.pair>*,.tools,.links a,.start-tour{min-width:0}
+.name{margin-top:.7em;font-size:clamp(1.125rem,1rem + .55vw,1.5rem);font-weight:650;line-height:1.3}
+.location,.tour-controls,.tour-heading{flex-wrap:wrap}
+#install{color:var(--secondary);font-weight:500}
+#choices small{font-size:.875rem;line-height:1.45}
+#choices strong{font-weight:650}
+.start-tour{text-align:left;color:#fff}
+.preview-caption{font-size:.875rem;gap:0 1em}
+.tour-image span{display:flex;align-items:center;justify-content:flex-end;min-height:44px;padding-inline:.75em;font-size:.875rem;font-weight:600}
+.tour-close{flex:none}
+.tour-heading h2{flex:1}
+.email-actions{display:flex;align-items:center;flex-wrap:wrap;gap:0 1em}
+.email-actions>*{min-height:44px;padding-block:.5em}
+#copy-email{font-size:.9rem;font-weight:600;border:1px solid var(--muted);border-radius:6px;padding-inline:1em}
+#enquiry h3{margin-bottom:.4em}
+.handoff{color:var(--secondary);margin-bottom:1.25em;max-width:55ch}
+fieldset label{display:inline-flex;align-items:center;min-height:44px}
+.cta{max-width:100%;min-height:44px}
+@media(max-width:810px){
+  .stage .repositories{margin-top:1rem}
+  .hero{padding-top:1.8rem}
+  nav{row-gap:0}
+  .skills ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+}
+@media(max-width:640px){
+  .intro-actions{column-gap:.85rem}
+  .intro-actions .cta{gap:.5em;padding-inline:1em}
+  .browse{font-size:.875rem}
+  .preview-caption a{margin-left:0}
+  /* Center the actual payment rows in the 1280 by 800 screenshot. */
+  .tour-image.payment img{height:auto;width:250%;max-width:none;margin:-47% 0 -59% -29%}
+  .tour-image.payment{overflow:hidden;display:flow-root}
+  .tour-image.payment span{position:relative;background:#111010}
+}
+@media(max-width:370px){
+  .tools{row-gap:.35em}
+  .tour-controls button{min-width:0;padding-inline:.5em}
+}
