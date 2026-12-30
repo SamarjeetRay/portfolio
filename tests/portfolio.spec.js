@@ -37,13 +37,25 @@ test('all four case studies and twelve walkthrough steps work offline', async ({
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   await context.setOffline(true);
   await page.reload();
+  await page.evaluate(() => document.fonts.ready);
+  for (const family of ['Stack Sans Notch', 'Pacifico', 'Inter']) {
+    expect(await page.evaluate(name => Array.from(document.fonts).some(
+      face => face.family.replaceAll('"', '') === name && face.status === 'loaded'
+    ), family)).toBe(true);
+  }
+  await expect(page.locator('#enquiry .cta')).toBeDisabled();
+  await expect(page.locator('.handoff')).toContainText('offline');
   await expect(page.locator('article:visible')).toHaveId('work-ai-ticket-desk');
   const dialog = page.locator('#walkthrough');
   for (const slug of projects) {
     await page.locator('#select-work-' + slug).click();
     const article = page.locator('article:visible');
     await article.locator('summary').click();
-    await expect(article.locator('.build .inline')).toHaveAttribute('href', /github.com\/SamarjeetRay\/.+\/blob\//);
+    await expect(article.locator('.build .inline[href*="/blob/"][href*="#L"]')).toHaveAttribute('href', /github.com\/SamarjeetRay\/.+\/blob\//);
+    if (slug === 'quicknews') {
+      await expect(article.getByRole('link', { name: 'View the API route' })).toHaveAttribute('href',
+        /^https:\/\/github\.com\/SamarjeetRay\/QuickNews\/blob\/[a-f0-9]+\/api\/news\.js$/);
+    }
     await article.locator('.start-tour').click();
     await expect(dialog).toBeVisible();
     for (let step = 1; step <= 3; step++) {
@@ -107,11 +119,69 @@ test('metadata, project URLs and sitemap agree with the page', async ({ page, re
   for (const [i, entry] of profile.hasPart.entries()) {
     const article = page.locator('article').nth(i);
     await expect(article.locator('h3')).toHaveText(entry.name);
-    await expect(article.locator('.links a').first()).toHaveAttribute('href', entry.url);
-    await expect(article.locator('.links a').last()).toHaveAttribute('href', entry.codeRepository);
+    await expect(article.locator('.links a:not([href*="github.com"])')).toHaveAttribute('href', entry.url);
+    await expect(article.locator('.links a[href*="github.com"]')).toHaveAttribute('href', entry.codeRepository);
     expect(entry['@id']).toBe(canonical + '#' + await article.getAttribute('id'));
   }
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
   expect(await (await request.get('/robots.txt')).text()).toContain(canonical + 'sitemap.xml');
   expect(await (await request.get('/sitemap.xml')).text()).toContain('<loc>' + canonical + '</loc>');
+});
+
+test('hero uses the chosen fonts, two lines and theme colors', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const role = page.getByRole('heading', { name: 'Full-Stack Developer' });
+  await expect(role).toHaveCSS('font-family', /Stack Sans Notch/);
+  await expect(role.locator('span')).toHaveText('Stack');
+  await expect(role.locator('span')).toHaveCSS('font-family', /Pacifico/);
+  await expect(page.locator('.lead')).toHaveCSS('font-family', /Inter/);
+  await expect(role.locator('span')).toHaveCSS('color', 'rgb(244, 81, 19)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 250, 245)');
+  await page.locator('#theme').click();
+  await page.reload();
+  await expect(role.locator('span')).toHaveCSS('color', 'rgb(255, 121, 69)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(24, 22, 20)');
+  await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#181614');
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 390, 640, 641, 768, 1024, 1440]) {
+    await page.setViewportSize({width, height: 844});
+    const lines = await role.evaluate(h => h.offsetHeight / parseFloat(getComputedStyle(h).lineHeight));
+    expect(Math.round(lines)).toBe(2);
+  }
+  await page.setViewportSize({width: 320, height: 844});
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test('install help, copy email and contact drafts work without sending mail', async ({ context, page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.addInitScript(() => {
+    window.open = url => { window.draft = url; };
+  });
+  await page.goto('/');
+  await page.locator('#install').click();
+  await expect(page.locator('#install-help')).toBeVisible();
+  await page.keyboard.press('Escape');
+  const email = await page.locator('.email').textContent();
+  await page.locator('#copy-email').click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(email);
+  await page.locator('[name=person]').fill('Demo');
+  await page.locator('[name=email]').fill('demo@example.com');
+  await page.locator('[name=message]').fill('Test & verify');
+  for (const call of [false, true]) {
+    if (call) {
+      await page.locator('[value=call]').check();
+      await page.locator('[name=time]').fill('Tuesday 3 pm IST');
+    }
+    await page.locator('#enquiry .cta').click();
+    const draft = new URL(await page.evaluate(() => window.draft));
+    expect(draft.origin).toBe('https://mail.google.com');
+    expect(draft.searchParams.get('to')).toBe(email);
+    expect(draft.searchParams.get('body')).toContain('Test & verify');
+    if (call) expect(draft.searchParams.get('body')).toContain('Tuesday 3 pm IST');
+  }
+  expect(errors).toEqual([]);
 });

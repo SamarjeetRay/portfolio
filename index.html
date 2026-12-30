@@ -173,7 +173,7 @@
   }
   </script>
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#F6F3EE">
+  <meta name="theme-color" content="#FFFAF5">
   <meta name="apple-mobile-web-app-title" content="Samarjeet Ray">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -183,7 +183,8 @@
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/cat-180.png">
   <link rel="preload" href="assets/cat.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/stack-sans-notch.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/pacifico.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>
@@ -206,7 +207,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <canvas id="yarn" aria-hidden="true"></canvas>
   <div class="progress" aria-hidden="true"></div>
-  <!-- Map preview brightness to charcoal, coral and ivory. Original images stay in full color. -->
+  <!-- Map preview brightness to charcoal, persimmon and ivory. Original images stay in full color. -->
   <svg width="0" height="0" class="preview-filters" aria-hidden="true" focusable="false">
     <defs>
       <filter id="portfolio-ink" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
@@ -255,7 +256,7 @@
       <div class="intro">
         <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20"/></svg>Kolkata, India <time id="local"></time></p>
         <p class="name">Samarjeet Kumar Ray</p>
-        <h1>Full-<span>Stack</span><br>Developer</h1>
+        <h1 aria-label="Full-Stack Developer">Full-<span>Stack</span><br>Developer</h1>
         <p class="lead">I build web apps with React, FastAPI and Node.js. My projects help teachers compare scores and support teams route tickets.</p>
         <a class="availability" href="#contact">Open to full-time roles <svg aria-hidden="true"><use href="#out"/></svg></a>
         <div class="intro-actions">
@@ -402,7 +403,7 @@
               <p><strong>Approach</strong> I use a Vercel function to pass the selected filters to the Currents API. The React feed resets the page when those filters change.</p>
               <p><strong>Result</strong> Readers start at the first page of each new topic. If a request fails, they can retry it without reloading the site.</p>
               <a class="inline" href="https://github.com/SamarjeetRay/QuickNews/blob/b652caabe072c8b45462d9ffac996f3f227aaf5e/src/Components/NewsBoard.jsx#L7-L93">See the feed logic <svg aria-hidden="true"><use href="#out"/></svg></a>
-              <a class="inline" href="https://github.com/SamarjeetRay/QuickNews/tree/b652caabe072c8b45462d9ffac996f3f227aaf5e/api">View the API route <svg aria-hidden="true"><use href="#out"/></svg></a>
+              <a class="inline" href="https://github.com/SamarjeetRay/QuickNews/blob/b652caabe072c8b45462d9ffac996f3f227aaf5e/api/news.js">View the API route <svg aria-hidden="true"><use href="#out"/></svg></a>
               <ol class="steps">
                 <li><a href="assets/quicknews.jpg">Choose a country</a> <span>The country selector sets the region for the feed. Here, India is selected and the General tab shows headlines from several publishers.</span></li>
                 <li><a href="assets/walkthroughs/news-tech.jpg">Focus on a topic</a> <span>Select Technology to start at the first page of technology stories. Each card includes a short excerpt and a link to the publisher.</span></li>
@@ -514,7 +515,7 @@
         </div>
         <form class="detail" id="enquiry" hidden>
         <h3>Draft in Gmail</h3>
-        <p class="handoff">This form opens a draft in Gmail. You can edit it before sending. A call request starts a conversation about timing.</p>
+        <p class="handoff" role="status">This form opens a draft in Gmail. You can edit it before sending. A call request starts a conversation about timing.</p>
         <fieldset>
           <legend>How would you like to connect?</legend>
           <label><input type="radio" name="kind" value="message" checked> Write an email</label>

@@ -1,13 +1,14 @@
 // This cache belongs only to the portfolio. Bump its version when deploying changed assets.
 const prefix='sr-portfolio-';
-const version=prefix+'2026-12-30-reading';
+const version=prefix+'2026-12-30-persimmon';
 const files=[
   "app.js",
   "assets/Samarjeet_Ray_Resume.pdf",
   "assets/app-192.png",
   "assets/app-512.png",
   "assets/app-768.png",
-  "assets/bricolage-grotesque.woff2",
+  "assets/stack-sans-notch.woff2",
+  "assets/pacifico.woff2",
   "assets/cat-16.png",
   "assets/cat-180.png",
   "assets/cat-32.png",

@@ -22,7 +22,7 @@
     });
   }
   const color = document.querySelector('meta[name=theme-color]');
-  const syncColor = () => color.content=root.classList.contains('dark') ? '#111010' : '#F6F3EE';
+  const syncColor = () => color.content=root.classList.contains('dark') ? '#181614' : '#FFFAF5';
   syncColor();
   new MutationObserver(syncColor).observe(root,{attributes:true,attributeFilter:['class']});
   if (!local && 'serviceWorker' in navigator && isSecureContext) {
@@ -88,7 +88,7 @@
   addEventListener('DOMContentLoaded',()=>{
     document.querySelector('#install').addEventListener('click', installPortfolio);
     syncInstallButton();
-    const note=document.querySelector('.note');
+    const note=document.querySelector('#enquiry .handoff');
     const onlineMessage=note.textContent;
     const update=()=>{
       note.textContent=navigator.onLine ? onlineMessage : 'You’re offline. Connect to the internet to open Gmail or visit other sites.';

@@ -75,7 +75,7 @@
     const strip=Math.ceil(margin*1.7+6);
     ctx.clearRect(0,0,strip,height);
     ctx.clearRect(width-strip,0,strip,height);
-    strand(time,'#E8572A');
+    strand(time,'#F45113');
     ctx.save();
     ctx.translate(width,height);
     ctx.rotate(Math.PI);
