@@ -185,3 +185,41 @@ test('install help, copy email and contact drafts work without sending mail', as
   }
   expect(errors).toEqual([]);
 });
+
+test('search and social previews expose the cat and portfolio card without JavaScript', async ({ browser, baseURL, request }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  try {
+    await page.goto('/');
+    const icon = page.locator('link[rel="icon"]');
+    await expect(icon).toHaveAttribute('href', '/favicon.png');
+    await expect(icon).toHaveAttribute('sizes', '192x192');
+    const ico = await request.get('/favicon.ico');
+    expect(ico.ok()).toBeTruthy();
+    const bytes = await ico.body();
+    expect(bytes.readUInt16LE(2)).toBe(1);
+    const lastIcon = 6 + (bytes.readUInt16LE(4) - 1) * 16;
+    const png = await request.get('/favicon.png');
+    expect(bytes.subarray(bytes.readUInt32LE(lastIcon + 12)).equals(await png.body())).toBe(true);
+    const share = new URL(await page.getByRole('link', { name: 'Share on WhatsApp' }).getAttribute('href'));
+    const target = new URL(share.searchParams.get('text'));
+    expect(target.origin + target.pathname).toBe(canonical);
+    await page.goto(target.pathname + target.search);
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', canonical);
+    const image = new URL(await page.locator('meta[property="og:image"]').getAttribute('content'));
+    expect(image.origin).toBe(new URL(canonical).origin);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', image.href);
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
+    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
+    const card = await request.get(image.pathname);
+    expect(card.headers()['content-type']).toContain('image/jpeg');
+    expect((await card.body()).length).toBeLessThan(600000);
+    expect(await page.evaluate(async src => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      return [img.naturalWidth, img.naturalHeight];
+    }, image.pathname)).toEqual([1200, 630]);
+  } finally {
+    await page.close();
+  }
+});
