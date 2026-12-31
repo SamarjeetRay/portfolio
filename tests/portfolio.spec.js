@@ -206,7 +206,8 @@ test('search and social previews expose the cat and portfolio card without JavaS
     await page.goto(target.pathname + target.search);
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', canonical);
     const image = new URL(await page.locator('meta[property="og:image"]').getAttribute('content'));
-    expect(image.origin).toBe(new URL(canonical).origin);
+    await expect(page).toHaveTitle('Samarjeet Ray | Full-Stack Developer & Agentic AI');
+    expect(image.href).toBe(canonical + 'assets/samarjeet-business-card.jpg');
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', image.href);
     await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
     await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
