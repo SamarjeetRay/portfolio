@@ -207,19 +207,19 @@ test('search and social previews expose the cat and portfolio card without JavaS
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', canonical);
     const image = new URL(await page.locator('meta[property="og:image"]').getAttribute('content'));
     await expect(page).toHaveTitle('Samarjeet Ray | Full-Stack Developer & Agentic AI');
-    expect(image.href).toBe(canonical + 'assets/samarjeet-business-card.jpg');
+    expect(image.href).toBe(canonical + 'assets/app-512.png');
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', image.href);
-    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
-    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '512');
+    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '512');
     const card = await request.get(image.pathname);
-    expect(card.headers()['content-type']).toContain('image/jpeg');
+    expect(card.headers()['content-type']).toContain('image/png');
     expect((await card.body()).length).toBeLessThan(600000);
     expect(await page.evaluate(async src => {
       const img = new Image();
       img.src = src;
       await img.decode();
       return [img.naturalWidth, img.naturalHeight];
-    }, image.pathname)).toEqual([1200, 630]);
+    }, image.pathname)).toEqual([512, 512]);
   } finally {
     await page.close();
   }
